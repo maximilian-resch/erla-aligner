@@ -66,3 +66,6 @@ url = "https://test.pypi.org/simple/"
 [tool.uv.sources]
 whisperx-phoneme-tokens = { index = "testpypi" }
 
+[project.urls]
+Repository = https://github.com/maximilian-resch/phoneme_aligner_ensemble
+

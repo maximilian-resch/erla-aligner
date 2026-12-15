@@ -12,7 +12,7 @@ transcript, then writes a TextGrid and review reports.
 - Internet access for the BAS MAUS web service
 - Internet access on first use of WhisperX to download its models and NLTK data
 - A local MFA installation, German dictionary, acoustic model, and G2P model
-- The package's WhisperX fork and its runtime dependencies
+- The [package's WhisperX fork](https://github.com/maximilian-resch/whisperX) and its runtime dependencies
 
 The trained Random Forest model and its compact inference metadata are included
 in the package. You do not need to provide or train the model to run inference.
