@@ -1,0 +1,36 @@
+backbone_aligner: MFA
+
+silence_labels:
+  - "<p:>"
+  - "SIL"
+  - "sil"
+  - "pause"
+  - ""
+  - " "
+  - "<p>"
+  - "p:"
+
+glottal_labels:
+  - "?"
+  - "Q"
+
+composite_phonemes:
+  e:6:
+    - "e:"
+    - "6"
+  I6:
+    - "I"
+    - "6"
+
+label_aliases:
+  "?":
+    - "Q"
+    - "?"
+
+skip_cost: 1000
+
+matching_results_dir: results/matching_results
+
+merge_bonus: -20
+
+max_merge: 2

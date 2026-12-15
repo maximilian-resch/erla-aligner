@@ -1,0 +1,7 @@
+cache_directory:
+  data/cache
+
+processed_directory:
+  data/processed
+
+

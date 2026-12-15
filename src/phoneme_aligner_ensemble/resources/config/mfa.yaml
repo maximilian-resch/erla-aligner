@@ -1,0 +1,9 @@
+mfa:
+  conda_env: aligner
+
+  dictionary: "path/to/dictionary/german_mfa.dict"
+  
+  acoustic_model: "path/to/acoustic_model/german_mfa.zip"
+
+  g2p_model: "path/to/g2p_model/german_mfa.zip"
+    

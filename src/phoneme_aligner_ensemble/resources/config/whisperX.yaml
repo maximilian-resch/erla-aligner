@@ -1,0 +1,16 @@
+whisperX:
+  model_size: small
+
+  device: cpu
+
+  batch_size: 16
+
+  compute_type: int8
+
+  language: de
+
+  model_name: facebook/wav2vec2-xlsr-53-espeak-cv-ft
+
+  espeak_library: null
+  espeak_path: null
+  

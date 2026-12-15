@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors= [
+    { name = "Maximilian Resch", email = "maximilian.resch@fau.de"},
+    { name = "Jasmin Riegel", email = "jasmin.riegel@fau.de"},
+    { name = "Tobias Reichenbach", email = "tobias.j.reichenbach@fau.de"}
+]
+maintainers = [
+    { name = "Maximilian Resch", email = "maximilian.resch@fau.de"},
+    { name = "Jasmin Riegel", email = "jasmin.riegel@fau.de"}
+]
+name = "phoneme-aligner-ensemble"
+version = "0.1.2"
+description = "An ensemble toolkit for German phoneme alignment and onset refinement"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "gruut-ipa>=0.13",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "praatio>=6.2",
+    "PyYAML>=6.0",
+    "requests>=2.32",
+    "scikit-learn==1.9.0",
+    "scipy>=1.12",
+    "whisperx-phoneme-tokens==0.1.0",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+phoneme-aligner-ensemble = "phoneme_aligner_ensemble.pipeline.cli:main"
+
+[project.optional-dependencies]
+analysis = [
+    "matplotlib>=3.8",
+]
+dev = [
+    "build>=1.2",
+    "pytest>=8",
+    "twine>=5",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["phoneme_aligner_ensemble*"]
+exclude = ["phoneme_aligner_ensemble.statistical_analysis*"]
+
+[tool.setuptools.package-data]
+phoneme_aligner_ensemble = [
+    "resources/config/*.yaml",
+    "resources/models/*.json",
+    "resources/models/*.pkl",
+]
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+
+[tool.uv.sources]
+whisperx-phoneme-tokens = { index = "testpypi" }
+

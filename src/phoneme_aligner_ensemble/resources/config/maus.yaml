@@ -1,0 +1,7 @@
+maus:
+  maus_url: 
+    https://clarin.phonetik.uni-muenchen.de/BASWebServices/services/runMAUSBasic
+
+  language:
+    deu-DE
+    
