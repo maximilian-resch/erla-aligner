@@ -4,16 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 authors= [
-    { name = "Maximilian Resch", email = "maximilian.resch@fau.de"},
-    { name = "Jasmin Riegel", email = "jasmin.riegel@fau.de"},
-    { name = "Tobias Reichenbach", email = "tobias.j.reichenbach@fau.de"}
+    { name = "Maximilian Resch"},
+    { name = "Jasmin Riegel"},
+    { name = "Tobias Reichenbach"}
 ]
 maintainers = [
-    { name = "Maximilian Resch", email = "maximilian.resch@fau.de"},
-    { name = "Jasmin Riegel", email = "jasmin.riegel@fau.de"}
+    { name = "Maximilian Resch"},
+    { name = "Jasmin Riegel"}
 ]
 name = "phoneme-aligner-ensemble"
-version = "0.1.2"
+version = "0.1.3"
 description = "An ensemble toolkit for German phoneme alignment and onset refinement"
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
@@ -67,5 +67,5 @@ url = "https://test.pypi.org/simple/"
 whisperx-phoneme-tokens = { index = "testpypi" }
 
 [project.urls]
-Repository = https://github.com/maximilian-resch/phoneme_aligner_ensemble
+Repository = "https://github.com/maximilian-resch/phoneme_aligner_ensemble"
 
