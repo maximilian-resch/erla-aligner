@@ -12,11 +12,11 @@ maintainers = [
     { name = "Maximilian Resch"},
     { name = "Jasmin Riegel"}
 ]
-name = "phoneme-aligner-ensemble"
-version = "0.1.3"
+name = "erla-aligner"
+version = "0.1.0"
 description = "An ensemble toolkit for German phoneme alignment and onset refinement"
 readme = "README.md"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 dependencies = [
     "gruut-ipa>=0.13",
     "numpy>=2.0",
@@ -32,7 +32,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 
 [project.scripts]
-phoneme-aligner-ensemble = "phoneme_aligner_ensemble.pipeline.cli:main"
+erla = "erla.pipeline.cli:main"
 
 [project.optional-dependencies]
 analysis = [
@@ -49,23 +49,16 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["phoneme_aligner_ensemble*"]
-exclude = ["phoneme_aligner_ensemble.statistical_analysis*"]
+include = ["erla*"]
+exclude = ["erla.statistical_analysis*"]
 
 [tool.setuptools.package-data]
-phoneme_aligner_ensemble = [
+erla = [
     "resources/config/*.yaml",
     "resources/models/*.json",
     "resources/models/*.pkl",
 ]
 
-[[tool.uv.index]]
-name = "testpypi"
-url = "https://test.pypi.org/simple/"
-
-[tool.uv.sources]
-whisperx-phoneme-tokens = { index = "testpypi" }
-
 [project.urls]
-Repository = "https://github.com/maximilian-resch/phoneme_aligner_ensemble"
+Repository = "https://github.com/maximilian-resch/erla-aligner"
 

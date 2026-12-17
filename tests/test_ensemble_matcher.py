@@ -1,7 +1,7 @@
-from phoneme_aligner_ensemble.core.enums import AlignerType
-from phoneme_aligner_ensemble.core.segments import PhonemeSegment
-from phoneme_aligner_ensemble.matcher.matcher import match_against_backbone
-from phoneme_aligner_ensemble.matcher.config import SKIP_COST
+from erla.core.enums import AlignerType
+from erla.core.segments import PhonemeSegment
+from erla.matcher.matcher import match_against_backbone
+from erla.matcher.config import SKIP_COST
 
 
 def test_matcher_one_to_two():

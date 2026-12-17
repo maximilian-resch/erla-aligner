@@ -1,10 +1,10 @@
 import pytest
 
-from phoneme_aligner_ensemble.core.enums import AlignerType, WordPosition
-from phoneme_aligner_ensemble.core.segments import PhonemeSegment
-from phoneme_aligner_ensemble.core.phoneme_classes import PhonemeClassifier
-from phoneme_aligner_ensemble.matcher.matcher_types import PhonemeCluster
-from phoneme_aligner_ensemble.dataset_builder.phoneme_features import PhonemeFeatureBuilder
+from erla.core.enums import AlignerType, WordPosition
+from erla.core.segments import PhonemeSegment
+from erla.core.phoneme_classes import PhonemeClassifier
+from erla.matcher.matcher_types import PhonemeCluster
+from erla.dataset_builder.phoneme_features import PhonemeFeatureBuilder
 
 
 def make_segment(

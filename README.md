@@ -1,18 +1,21 @@
-# Phoneme Aligner Ensemble
+# ERLA-Aligner
 
-Phoneme Aligner Ensemble combines **BAS MAUS**, **Montreal Forced Aligner
-(MFA)**, and **WhisperX** to produce German phoneme alignments. It fuses the
-aligner outputs and applies a bundled, trained Random Forest model to refine
-phoneme onset times. The command-line tool accepts an audio file and its
-transcript, then writes a TextGrid and review reports.
+**ERLA** stands for **Ensemble-refined Learned Alignment**. ERLA-Aligner
+combines **BAS MAUS**, **Montreal Forced Aligner (MFA)**, and **WhisperX** to
+produce German word and phoneme alignments.
+It fuses the aligner outputs and applies a
+bundled, trained Random Forest model to refine phoneme onset times. The
+command-line tool accepts an audio file and its transcript, then writes a
+TextGrid and review reports.
 
 ## Requirements
 
-- Python 3.10–3.13
+- Python 3.11–3.13
 - Internet access for the BAS MAUS web service
 - Internet access on first use of WhisperX to download its models and NLTK data
 - A local MFA installation, German dictionary, acoustic model, and G2P model
 - The [package's WhisperX fork](https://github.com/maximilian-resch/whisperX) and its runtime dependencies
+- The `ffmpeg` and `espeak-ng` system packages for WhisperX
 
 The trained Random Forest model and its compact inference metadata are included
 in the package. You do not need to provide or train the model to run inference.
@@ -22,7 +25,7 @@ in the package. You do not need to provide or train the model to run inference.
 Install the package from PyPI:
 
 ```bash
-python -m pip install phoneme-aligner-ensemble
+python -m pip install erla-aligner
 ```
 
 On Linux, pip may select a CUDA-enabled PyTorch build through WhisperX. If you
@@ -38,7 +41,7 @@ python -m pip install --no-cache-dir \
 python -m pip install --no-cache-dir \
   --index-url https://pypi.org/simple/ \
   --extra-index-url https://download.pytorch.org/whl/cpu \
-  phoneme-aligner-ensemble
+  erla-aligner
 ```
 
 WhisperX downloads the NLTK `punkt_tab` sentence-tokenizer data automatically
@@ -62,12 +65,12 @@ the `mfa` command. The dictionary, acoustic model, and G2P model must already be
 installed locally.
 
 The package includes YAML configuration files under
-`src/phoneme_aligner_ensemble/resources/config/` in a source checkout. MFA
+`src/erla/resources/config/` in a source checkout. MFA
 settings can be kept in one user-owned file, outside the virtual environment.
 Copy the bundled `mfa.yaml` from the installed package:
 
 ```bash
-MFA_DEFAULT="$(python -c 'from pathlib import Path; import phoneme_aligner_ensemble as p; print(Path(p.__file__).parent / "resources" / "config" / "mfa.yaml")')"
+MFA_DEFAULT="$(python -c 'from pathlib import Path; import erla as p; print(Path(p.__file__).parent / "resources" / "config" / "mfa.yaml")')"
 mkdir -p "$HOME/.config/phoneme-aligner"
 cp "$MFA_DEFAULT" "$HOME/.config/phoneme-aligner/mfa.yaml"
 ```
@@ -94,6 +97,19 @@ its other configuration files from the bundled defaults. If unset, it uses the
 bundled `mfa.yaml`. The older `PHONEME_ALIGNER_CONFIG_DIR` setting still
 redirects the entire configuration directory.
 
+## Install WhisperX system dependencies
+
+WhisperX uses `ffmpeg` to load audio. The phonemizer backend used by this
+project also requires the `espeak-ng` system library. On Debian or Ubuntu,
+install them with:
+
+```bash
+sudo apt install ffmpeg espeak-ng
+```
+
+On other operating systems, install the equivalent `ffmpeg` and `espeak-ng`
+packages using the platform's package manager.
+
 ## Run the command-line tool
 
 The audio file must be inside a directory named `audio`. The directory
@@ -112,7 +128,7 @@ data/
 After installation, align an audio/transcript pair with:
 
 ```bash
-phoneme-aligner-ensemble \
+erla \
   data/my_dataset/audio/example.wav \
   data/my_dataset/transcripts/example.txt
 ```
@@ -120,7 +136,7 @@ phoneme-aligner-ensemble \
 Or invoke the module directly:
 
 ```bash
-python -m phoneme_aligner_ensemble.pipeline \
+python -m erla.pipeline \
   data/my_dataset/audio/example.wav \
   data/my_dataset/transcripts/example.txt
 ```
@@ -129,7 +145,7 @@ Both positional arguments are required. The transcript should be plain text.
 Use `--help` to see all options:
 
 ```bash
-phoneme-aligner-ensemble --help
+erla --help
 ```
 
 By default, the tool names the output files after the input audio file (using
@@ -154,7 +170,7 @@ and review files and returns the review candidates as a pandas DataFrame:
 ```python
 from pathlib import Path
 
-from phoneme_aligner_ensemble.pipeline.orchestrator import PipelineOrchestrator
+from erla.pipeline.orchestrator import PipelineOrchestrator
 
 pipeline = PipelineOrchestrator()
 review = pipeline.run_inference(

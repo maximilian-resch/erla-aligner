@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from phoneme_aligner_ensemble.training.review import build_review_records
+from erla.training.review import build_review_records
 
 
 def test_review_records_are_ground_truth_independent():

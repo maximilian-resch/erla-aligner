@@ -1,9 +1,9 @@
 import pytest
 
-from phoneme_aligner_ensemble.core.enums import AlignerType
-from phoneme_aligner_ensemble.core.segments import PhonemeSegment
-from phoneme_aligner_ensemble.matcher.matcher_types import PhonemeCluster
-from phoneme_aligner_ensemble.training.aligner_targets import build_aligner_error_targets
+from erla.core.enums import AlignerType
+from erla.core.segments import PhonemeSegment
+from erla.matcher.matcher_types import PhonemeCluster
+from erla.training.aligner_targets import build_aligner_error_targets
 
 
 def test_build_aligner_error_targets_selects_oracle():

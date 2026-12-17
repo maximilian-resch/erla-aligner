@@ -1,5 +1,5 @@
 __pycache__/
-phoneme_aligner_ensemble/model_checkpoints/
+erla/model_checkpoints/
 *.whl
 *.tar.gz
 /build
